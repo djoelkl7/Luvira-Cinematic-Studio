@@ -3,15 +3,15 @@ import { GenerationConfig, VideoResult } from "../types";
 
 // Helper to validate and manage the API key from the environment/selection
 export const getApiKey = (): string | undefined => {
-  // Check environment first
-  const envKey = process.env.API_KEY || process.env.GEMINI_API_KEY;
-  if (envKey) return envKey;
-
-  // Check localStorage for manual entry
+  // Check localStorage for manual entry first (user override)
   if (typeof window !== 'undefined') {
     const manualKey = localStorage.getItem('manual_gemini_api_key');
     if (manualKey) return manualKey;
   }
+
+  // Then check environment variables
+  const envKey = process.env.API_KEY || process.env.GEMINI_API_KEY;
+  if (envKey) return envKey;
 
   return undefined;
 };

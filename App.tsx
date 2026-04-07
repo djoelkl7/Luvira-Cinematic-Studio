@@ -192,7 +192,14 @@ const App: React.FC = () => {
       setStatus(GenerationStatus.COMPLETE);
       addToHistory(data, prompt, aspectRatio, captionsText.trim() ? captionsText : undefined, renderStart);
     } catch (err: any) {
-      setError(err.message || "Failed to generate video");
+      let errorMessage = err.message || "Failed to generate video";
+      
+      // Handle 403 Permission Denied specifically for Veo
+      if (errorMessage.includes("403") || errorMessage.includes("PERMISSION_DENIED") || errorMessage.includes("permission")) {
+        errorMessage = "Permission Denied: Your API key does not have access to the Veo video generation model. Please ensure you are using an API key from a paid Google Cloud project with billing enabled, or that your account has been granted access to Veo.";
+      }
+      
+      setError(errorMessage);
       setStatus(GenerationStatus.ERROR);
     }
   };

@@ -88,7 +88,18 @@ export const ApiKeySelector: React.FC<ApiKeySelectorProps> = ({ onKeySelected })
               : "A Gemini API key is needed to generate cinematic videos."}
           </p>
         </div>
-        {!hasKey && (
+        {hasKey ? (
+          <button
+            onClick={() => {
+              localStorage.removeItem('manual_gemini_api_key');
+              setHasKey(false);
+              setShowManual(true);
+            }}
+            className="px-3 py-1.5 text-xs font-medium text-stone-500 hover:text-rose-600 transition-colors"
+          >
+            Change Key
+          </button>
+        ) : (
           <div className="flex gap-2">
             <button
               onClick={() => setShowManual(!showManual)}
