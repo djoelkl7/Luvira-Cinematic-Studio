@@ -1,0 +1,5 @@
+{
+  "name": "Luvira Cinematic Studio",
+  "description": "Generate high-quality brand films for Luvira using Google Veo 3. Features support for start and end frame control.",
+  "requestFramePermissions": []
+}
